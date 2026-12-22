@@ -32,13 +32,16 @@ jobs:
             echo "::error::CHANGELOG.md has no dated entry for v$version"
             exit 1
           fi
-      # `--yes` doesn't answer the prompt for versions below 1.0.0.
-      - run: echo "I am not using semantic versioning" | gleam publish --yes
+      # `--yes` doesn't answer the prompt for versions below 1.0.0, and
+      # `gleam publish` also succeeds when it decides not to publish.
+      - name: Publish
+        shell: bash
+        run: |
+          echo "I am not using semantic versioning" | gleam publish --yes 2>&1 | tee publish.log
+          if ! grep -q "Published package" publish.log; then
+            echo "::error::gleam publish did not publish the package"
+            exit 1
+          fi
+          echo "::notice::Uploaded $GITHUB_REF_NAME. Unless staged publishing is turned off, approve it within 7 days at https://hex.pm/dashboard/staged-releases"
         env:
           HEXPM_API_KEY: ${{ secrets.HEXPM_API_KEY }}
-      # `gleam publish` also succeeds when it decides not to publish.
-      - name: Check that the release is on Hex
-        run: |
-          curl --fail --silent --show-error --retry 5 --retry-all-errors --retry-delay 3 \
-            --output /dev/null \
-            "https://hex.pm/api/packages/glered/releases/${GITHUB_REF_NAME#v}"

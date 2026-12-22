@@ -173,5 +173,6 @@ scripts/test_servers.sh stop
 ```
 
 To release a new version, update `gleam.toml` and `CHANGELOG.md`, then push a
-matching tag such as `v0.1.0`. The package is published by GitHub Actions, using
-the `HEXPM_API_KEY` repository secret.
+matching tag such as `v0.1.0`. GitHub Actions uploads the package using the
+`HEXPM_API_KEY` repository secret. Then approve it, along with its documentation,
+under [staged releases](https://hex.pm/dashboard/staged-releases) on Hex.
