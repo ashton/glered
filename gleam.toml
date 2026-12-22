@@ -1,7 +1,8 @@
 name = "glered"
-version = "1.0.0"
+version = "0.1.0"
 description = "A Valkey and Redis client with cluster, pub/sub, TLS and automatic pipelining, built on Ericsson's ered"
 licences = ["MIT"]
+repository = { type = "github", user = "ashton", repo = "glered" }
 links = [{ title = "ered", href = "https://github.com/Ericsson/ered" }]
 target = "erlang"
 gleam = ">= 1.11.0"
